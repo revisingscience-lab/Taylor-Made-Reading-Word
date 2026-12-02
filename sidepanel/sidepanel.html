@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Taylor-Made Reading</title>
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <header class="top">
+    <!-- Logo: glasses and a beard, drawn as an outline. -->
+    <svg class="logo" viewBox="0 0 64 64" width="56" height="56" aria-hidden="true" focusable="false"
+         fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="11" y="13" width="17" height="13" rx="5"/>
+      <rect x="36" y="13" width="17" height="13" rx="5"/>
+      <path d="M28 18c2.4-2 5.6-2 8 0"/>
+      <path d="M11 17.5H6.5M53 17.5h4.5"/>
+      <path d="M10 30c0 16 9.5 28 22 28s22-12 22-28"/>
+      <path d="M10 30c3 5 7 7.5 11 7.5M54 30c-3 5-7 7.5-11 7.5"/>
+      <path d="M21 38c3.5-3.6 8-4 11-1 3-3 7.5-2.6 11 1"/>
+      <path d="M28 45c2.6 1.6 5.4 1.6 8 0"/>
+    </svg>
+    <div>
+      <h1>Taylor-Made Reading</h1>
+      <p class="intro">Change this page so it suits you.</p>
+    </div>
+  </header>
+
+  <!-- All tools / My tools -->
+  <fieldset class="view-switch">
+    <legend class="visually-hidden">Which tools to show</legend>
+    <div class="segmented two-way">
+      <label><input type="radio" name="view" value="all"><span>All tools</span></label>
+      <label><input type="radio" name="view" value="mine"><span>★ My tools</span></label>
+    </div>
+  </fieldset>
+
+  <!-- Shown when the toolbar can't work on the current page. -->
+  <section id="page-notice" class="notice" hidden aria-labelledby="notice-title">
+    <h2 id="notice-title" class="notice-title"></h2>
+    <p id="notice-text" class="notice-text"></p>
+    <p id="notice-tip" class="notice-tip" hidden></p>
+    <button type="button" id="notice-retry" class="button secondary" hidden>Try again</button>
+  </section>
+
+  <main>
+    <p id="my-tools-empty" class="empty-tools" hidden>
+      You haven't chosen any tools yet. Go to <strong>All tools</strong> and press the ☆ star next to the tools you use most.
+    </p>
+
+    <!--
+      Each tool is a "card" that can be folded (the heading button) and added to
+      My tools (the star button). sidepanel.js wires these up from data-tool.
+    -->
+    <div id="page-controls">
+
+      <section class="card tool" data-tool="size">
+        <h2 class="card-title">Text size</h2>
+        <div class="card-body">
+          <div class="stepper">
+            <button type="button" id="size-down" class="step" aria-label="Make text smaller" aria-describedby="size-value">
+              <span aria-hidden="true" class="step-small">A</span><span aria-hidden="true">−</span>
+            </button>
+            <output id="size-value" class="size-value" aria-live="polite" aria-label="Text size">100%</output>
+            <button type="button" id="size-up" class="step" aria-label="Make text bigger" aria-describedby="size-value">
+              <span aria-hidden="true" class="step-big">A</span><span aria-hidden="true">+</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="card tool" data-tool="spacing">
+        <h2 class="card-title">Spacing</h2>
+        <div class="card-body">
+          <fieldset class="group">
+            <legend class="sub">Space between lines</legend>
+            <div class="segmented">
+              <label><input type="radio" name="lineSpacing" value="original"><span>Original</span></label>
+              <label><input type="radio" name="lineSpacing" value="wider"><span>Wider</span></label>
+              <label><input type="radio" name="lineSpacing" value="widest"><span>Widest</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="group">
+            <legend class="sub">Space between letters</legend>
+            <div class="segmented">
+              <label><input type="radio" name="letterSpacing" value="original"><span>Original</span></label>
+              <label><input type="radio" name="letterSpacing" value="wider"><span>Wider</span></label>
+              <label><input type="radio" name="letterSpacing" value="widest"><span>Widest</span></label>
+            </div>
+          </fieldset>
+        </div>
+      </section>
+
+      <section class="card tool" data-tool="font">
+        <h2 class="card-title">Font</h2>
+        <div class="card-body">
+          <fieldset class="group">
+            <legend class="visually-hidden">Choose a font</legend>
+            <!-- Filled in by sidepanel.js: Original + four key fonts. -->
+            <div class="tiles two" id="font-key"></div>
+            <button type="button" id="font-more-toggle" class="more-toggle" aria-expanded="false" aria-controls="font-more">
+              <span>More fonts</span><span class="more-chosen" id="font-more-chosen"></span><span class="chev" aria-hidden="true"></span>
+            </button>
+            <div id="font-more" class="more-list" hidden></div>
+          </fieldset>
+        </div>
+      </section>
+
+      <section class="card tool" data-tool="colours">
+        <h2 class="card-title">Page colours</h2>
+        <div class="card-body">
+          <fieldset class="group">
+            <legend class="visually-hidden">Choose page colours</legend>
+            <div class="tiles three">
+              <label class="tile colour"><input type="radio" name="theme" value="original"><span><i class="sample sample-original" aria-hidden="true">Aa</i>Original</span></label>
+              <label class="tile colour"><input type="radio" name="theme" value="cream"><span><i class="sample sample-cream" aria-hidden="true">Aa</i>Cream</span></label>
+              <label class="tile colour"><input type="radio" name="theme" value="blue"><span><i class="sample sample-blue" aria-hidden="true">Aa</i>Soft blue</span></label>
+              <label class="tile colour"><input type="radio" name="theme" value="green"><span><i class="sample sample-green" aria-hidden="true">Aa</i>Soft green</span></label>
+              <label class="tile colour"><input type="radio" name="theme" value="peach"><span><i class="sample sample-peach" aria-hidden="true">Aa</i>Peach</span></label>
+              <label class="tile colour"><input type="radio" name="theme" value="dark"><span><i class="sample sample-dark" aria-hidden="true">Aa</i>Dark</span></label>
+              <label class="tile colour wide"><input type="radio" name="theme" value="custom"><span><i class="sample" id="sample-custom" aria-hidden="true">Aa</i>My own colours</span></label>
+            </div>
+          </fieldset>
+          <div id="custom-colours" class="pickers" hidden>
+            <label class="picker"><span>Background</span><input type="color" id="custom-bg" value="#fdf6e3"></label>
+            <label class="picker"><span>Text</span><input type="color" id="custom-fg" value="#1f1f1f"></label>
+            <p id="contrast-note" class="hint" aria-live="polite"></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="card tool" data-tool="tint">
+        <h2 class="card-title">Colour overlay</h2>
+        <div class="card-body">
+          <p class="hint top-hint">A see-through colour over the whole page, like a coloured reading overlay.</p>
+          <fieldset class="group">
+            <legend class="visually-hidden">Overlay colour</legend>
+            <div class="swatches">
+              <label class="swatch"><input type="radio" name="tint" value="off"><span><i class="tint-dot tint-off" aria-hidden="true"></i>Off</span></label>
+              <label class="swatch"><input type="radio" name="tint" value="yellow"><span><i class="tint-dot" style="background:#FFE58A" aria-hidden="true"></i>Yellow</span></label>
+              <label class="swatch"><input type="radio" name="tint" value="blue"><span><i class="tint-dot" style="background:#A9D4FF" aria-hidden="true"></i>Blue</span></label>
+              <label class="swatch"><input type="radio" name="tint" value="green"><span><i class="tint-dot" style="background:#B9EBB0" aria-hidden="true"></i>Green</span></label>
+              <label class="swatch"><input type="radio" name="tint" value="pink"><span><i class="tint-dot" style="background:#FFC2DD" aria-hidden="true"></i>Pink</span></label>
+              <label class="swatch"><input type="radio" name="tint" value="peach"><span><i class="tint-dot" style="background:#FFCFA6" aria-hidden="true"></i>Peach</span></label>
+              <label class="swatch"><input type="radio" name="tint" value="grey"><span><i class="tint-dot" style="background:#BDBDBD" aria-hidden="true"></i>Grey</span></label>
+              <label class="swatch"><input type="radio" name="tint" value="custom"><span><i class="tint-dot" id="tint-custom-dot" aria-hidden="true"></i>My colour</span></label>
+            </div>
+          </fieldset>
+          <div id="tint-custom" class="pickers" hidden>
+            <label class="picker"><span>Overlay colour</span><input type="color" id="tint-colour" value="#ffe58a"></label>
+          </div>
+          <fieldset class="group" id="tint-strength-group">
+            <legend class="sub">Strength</legend>
+            <div class="segmented">
+              <label><input type="radio" name="tintStrength" value="light"><span>Light</span></label>
+              <label><input type="radio" name="tintStrength" value="medium"><span>Medium</span></label>
+              <label><input type="radio" name="tintStrength" value="strong"><span>Strong</span></label>
+            </div>
+          </fieldset>
+        </div>
+      </section>
+
+      <section class="card tool" data-tool="ruler">
+        <h2 class="card-title">Reading ruler</h2>
+        <div class="card-body">
+          <fieldset class="group">
+            <legend class="visually-hidden">Reading ruler style</legend>
+            <div class="segmented">
+              <label><input type="radio" name="ruler" value="off"><span>Off</span></label>
+              <label><input type="radio" name="ruler" value="line"><span>Line</span></label>
+              <label><input type="radio" name="ruler" value="window"><span>Window</span></label>
+            </div>
+          </fieldset>
+          <p class="hint" id="ruler-hint">Line puts a coloured band across the page. Window darkens everything except the band. Move your mouse to move it, or scroll the page.</p>
+          <fieldset class="group" id="ruler-size-group">
+            <legend class="sub">Ruler size</legend>
+            <div class="segmented">
+              <label><input type="radio" name="rulerSize" value="small"><span>Small</span></label>
+              <label><input type="radio" name="rulerSize" value="medium"><span>Medium</span></label>
+              <label><input type="radio" name="rulerSize" value="large"><span>Large</span></label>
+            </div>
+          </fieldset>
+        </div>
+      </section>
+
+      <section class="card tool" data-tool="focus">
+        <h2 class="card-title">Focus mode</h2>
+        <div class="card-body">
+          <label class="switch-row">
+            <span class="switch-text">
+              <span class="switch-label">Hide distractions</span>
+              <span class="hint" id="focus-hint">Hides menus, adverts, side bars and pop-ups.</span>
+            </span>
+            <input type="checkbox" role="switch" id="focus" class="switch" aria-describedby="focus-hint">
+          </label>
+        </div>
+      </section>
+
+      <section class="card tool" data-tool="highlight">
+        <h2 class="card-title">Highlight</h2>
+        <div class="card-body">
+          <fieldset class="group">
+            <legend class="sub">Highlighter colour</legend>
+            <div class="pens">
+              <label class="pen"><input type="radio" name="highlightColour" value="yellow"><span><i class="dot dot-yellow" aria-hidden="true"></i>Yellow</span></label>
+              <label class="pen"><input type="radio" name="highlightColour" value="green"><span><i class="dot dot-green" aria-hidden="true"></i>Green</span></label>
+              <label class="pen"><input type="radio" name="highlightColour" value="blue"><span><i class="dot dot-blue" aria-hidden="true"></i>Blue</span></label>
+              <label class="pen"><input type="radio" name="highlightColour" value="pink"><span><i class="dot dot-pink" aria-hidden="true"></i>Pink</span></label>
+            </div>
+          </fieldset>
+          <div class="stack">
+            <button type="button" id="hl-selection" class="button" aria-describedby="hl-selection-hint">Highlight selected words</button>
+            <p class="hint" id="hl-selection-hint">Select words on the page first.</p>
+            <button type="button" id="hl-paragraph" class="button" aria-describedby="hl-paragraph-hint">Highlight this paragraph</button>
+            <p class="hint" id="hl-paragraph-hint">Click a paragraph on the page first, or it uses the one near the top of the screen.</p>
+            <button type="button" id="hl-clear" class="button secondary">Clear highlights</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="card tool" data-tool="notes">
+        <h2 class="card-title">My highlights</h2>
+        <div class="card-body">
+          <p class="hint top-hint" id="notes-hint">Everything you highlight on this page is collected here. Copy it or save it before you leave the page.</p>
+          <p id="notes-empty" class="notes-empty">No highlights on this page yet.</p>
+          <ol id="notes-list" class="notes-list" aria-describedby="notes-hint"></ol>
+          <div class="pair" id="notes-actions" hidden>
+            <button type="button" id="notes-copy" class="button">Copy all</button>
+            <button type="button" id="notes-save" class="button secondary">Save as a file</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="card tool" data-tool="read">
+        <h2 class="card-title">Read aloud</h2>
+        <div class="card-body">
+          <div class="stack">
+            <button type="button" id="read-selection" class="button">Read selected words</button>
+            <button type="button" id="read-paragraph" class="button">Read this paragraph</button>
+            <button type="button" id="read-highlights" class="button secondary">Read my highlights</button>
+          </div>
+          <label class="switch-row spaced-top">
+            <span class="switch-text">
+              <span class="switch-label">Click to read</span>
+              <span class="hint" id="click-read-hint">Click any paragraph on the page to hear it. You can also select words, right-click and choose “Read aloud”.</span>
+            </span>
+            <input type="checkbox" role="switch" id="click-read" class="switch" aria-describedby="click-read-hint">
+          </label>
+          <fieldset class="group spaced">
+            <legend class="sub">Reading speed</legend>
+            <div class="segmented">
+              <label><input type="radio" name="readingRate" value="0.75"><span>Slower</span></label>
+              <label><input type="radio" name="readingRate" value="1"><span>Normal</span></label>
+              <label><input type="radio" name="readingRate" value="1.3"><span>Faster</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="group">
+            <legend class="sub">Voice</legend>
+            <!-- Filled in by sidepanel.js: four voices, then More voices. -->
+            <div class="voice-list" id="voice-key"></div>
+            <button type="button" id="voice-more-toggle" class="more-toggle" aria-expanded="false" aria-controls="voice-more" hidden>
+              <span>More voices</span><span class="more-chosen" id="voice-more-chosen"></span><span class="chev" aria-hidden="true"></span>
+            </button>
+            <div id="voice-more" class="more-list" hidden></div>
+            <p class="hint" id="voice-hint">Uses voices on this computer only, so words are not sent online. Choosing a voice plays a short sample.</p>
+          </fieldset>
+        </div>
+      </section>
+
+      <section class="card tool" data-tool="shot">
+        <h2 class="card-title">Screenshot</h2>
+        <div class="card-body">
+          <div class="pair" id="shot-buttons">
+            <button type="button" id="shot-screen" class="button" aria-describedby="shot-hint">Whole screen</button>
+            <button type="button" id="shot-area" class="button" aria-describedby="shot-hint">Choose an area</button>
+          </div>
+          <p class="hint" id="shot-hint">Takes a picture of the page as you see it, with your changes.</p>
+          <button type="button" id="shot-cancel" class="button secondary" hidden>Cancel</button>
+          <div id="shot-result" class="shot-result" hidden>
+            <img id="shot-preview" class="shot-preview" alt="Preview of your screenshot">
+            <div class="pair">
+              <button type="button" id="shot-save" class="button">Save picture</button>
+              <button type="button" id="shot-copy" class="button secondary">Copy picture</button>
+            </div>
+            <button type="button" id="shot-close" class="button secondary">Close preview</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section class="card tool settings" data-tool="settings" data-no-star>
+      <h2 class="card-title">My settings</h2>
+      <div class="card-body">
+        <label class="switch-row">
+          <span class="switch-text">
+            <span class="switch-label">Remember my settings</span>
+            <span class="hint" id="remember-hint">Saved on this computer only. Used next time you open the toolbar.</span>
+          </span>
+          <input type="checkbox" role="switch" id="remember" class="switch" aria-describedby="remember-hint">
+        </label>
+        <label class="switch-row" id="auto-row">
+          <span class="switch-text">
+            <span class="switch-label">Use them on every website</span>
+            <span class="hint" id="auto-hint">Changes pages for you as they open. Chrome will ask your permission first.</span>
+          </span>
+          <input type="checkbox" role="switch" id="auto" class="switch" aria-describedby="auto-hint">
+        </label>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bottom">
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+    <!-- Shown only while reading aloud, so Stop is always in reach. -->
+    <div id="reading-bar" class="reading-bar" hidden>
+      <span class="reading-label" aria-hidden="true">🔊 Reading…</span>
+      <button type="button" id="read-pause" class="button secondary">Pause</button>
+      <button type="button" id="read-stop" class="button secondary">Stop</button>
+    </div>
+    <button type="button" id="reset" class="button reset" aria-describedby="reset-hint">
+      <span aria-hidden="true" class="reset-icon">↺</span> Reset page
+    </button>
+    <p id="reset-hint" class="visually-hidden">Puts the page back to how it looked at the start.</p>
+    <p class="copyright">© Mr Taylor</p>
+  </footer>
+
+  <script src="../shared/fonts.js"></script>
+  <script src="sidepanel.js"></script>
+</body>
+</html>

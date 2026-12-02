@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Taylor-Made Reading</title>
+  <!-- Microsoft's Office library. Word add-ins must load it from Microsoft's own address. -->
+  <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+  <link rel="stylesheet" href="taskpane.css">
+</head>
+<body>
+  <header class="top">
+    <!-- Logo: glasses and a beard, drawn as an outline. -->
+    <svg class="logo" viewBox="0 0 64 64" width="52" height="52" aria-hidden="true" focusable="false"
+         fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="11" y="13" width="17" height="13" rx="5"/>
+      <rect x="36" y="13" width="17" height="13" rx="5"/>
+      <path d="M28 18c2.4-2 5.6-2 8 0"/>
+      <path d="M11 17.5H6.5M53 17.5h4.5"/>
+      <path d="M10 30c0 16 9.5 28 22 28s22-12 22-28"/>
+      <path d="M10 30c3 5 7 7.5 11 7.5M54 30c-3 5-7 7.5-11 7.5"/>
+      <path d="M21 38c3.5-3.6 8-4 11-1 3-3 7.5-2.6 11 1"/>
+      <path d="M28 45c2.6 1.6 5.4 1.6 8 0"/>
+    </svg>
+    <div>
+      <h1>Taylor-Made Reading</h1>
+      <p class="intro">Change this document so it suits you.</p>
+    </div>
+  </header>
+
+  <!-- Shown if the add-in can't run (e.g. opened outside Word, or Word is too old). -->
+  <section id="page-notice" class="notice" hidden aria-labelledby="notice-title">
+    <h2 id="notice-title" class="notice-title"></h2>
+    <p id="notice-text" class="notice-text"></p>
+  </section>
+
+  <!-- Offered when saved settings exist but haven't been used on this document. -->
+  <section id="saved-banner" class="banner" hidden aria-labelledby="saved-title">
+    <h2 id="saved-title" class="banner-title">Use your saved settings?</h2>
+    <div class="pair">
+      <button type="button" id="saved-use" class="button">Yes, use them</button>
+      <button type="button" id="saved-dismiss" class="button secondary">Not now</button>
+    </div>
+  </section>
+
+  <main>
+    <fieldset id="doc-controls" class="bare" disabled>
+
+      <section class="card" aria-labelledby="size-title">
+        <h2 id="size-title">Text size</h2>
+        <div class="stepper">
+          <button type="button" id="size-down" class="step" aria-label="Make text smaller" aria-describedby="size-value">
+            <span aria-hidden="true" class="step-small">A</span><span aria-hidden="true">−</span>
+          </button>
+          <output id="size-value" class="size-value" aria-live="polite" aria-label="Text size">100%</output>
+          <button type="button" id="size-up" class="step" aria-label="Make text bigger" aria-describedby="size-value">
+            <span aria-hidden="true" class="step-big">A</span><span aria-hidden="true">+</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="spacing-title">
+        <h2 id="spacing-title">Spacing</h2>
+        <fieldset class="group">
+          <legend class="sub">Space between lines</legend>
+          <div class="segmented">
+            <label><input type="radio" name="lineSpacing" value="original"><span>Original</span></label>
+            <label><input type="radio" name="lineSpacing" value="wider"><span>Wider</span></label>
+            <label><input type="radio" name="lineSpacing" value="widest"><span>Widest</span></label>
+          </div>
+        </fieldset>
+        <!-- Word only lets add-ins change letter spacing in the desktop app. -->
+        <fieldset class="group" id="letter-group" hidden>
+          <legend class="sub">Space between letters</legend>
+          <div class="segmented">
+            <label><input type="radio" name="letterSpacing" value="original"><span>Original</span></label>
+            <label><input type="radio" name="letterSpacing" value="wider"><span>Wider</span></label>
+            <label><input type="radio" name="letterSpacing" value="widest"><span>Widest</span></label>
+          </div>
+        </fieldset>
+      </section>
+
+      <section class="card">
+        <fieldset class="group">
+          <legend><h2>Font</h2></legend>
+          <div class="tiles two">
+            <label class="tile"><input type="radio" name="font" value="original"><span>Original</span></label>
+            <label class="tile"><input type="radio" name="font" value="arial"><span class="font-arial">Arial</span></label>
+            <label class="tile"><input type="radio" name="font" value="verdana"><span class="font-verdana">Verdana</span></label>
+            <label class="tile"><input type="radio" name="font" value="comic"><span class="font-comic">Comic Sans</span></label>
+          </div>
+        </fieldset>
+      </section>
+
+      <section class="card" aria-labelledby="highlight-title">
+        <h2 id="highlight-title">Highlight</h2>
+        <fieldset class="group">
+          <legend class="sub">Highlighter colour</legend>
+          <div class="pens">
+            <label class="pen"><input type="radio" name="highlightColour" value="yellow"><span><i class="dot dot-yellow" aria-hidden="true"></i>Yellow</span></label>
+            <label class="pen"><input type="radio" name="highlightColour" value="green"><span><i class="dot dot-green" aria-hidden="true"></i>Green</span></label>
+            <label class="pen"><input type="radio" name="highlightColour" value="blue"><span><i class="dot dot-blue" aria-hidden="true"></i>Blue</span></label>
+            <label class="pen"><input type="radio" name="highlightColour" value="pink"><span><i class="dot dot-pink" aria-hidden="true"></i>Pink</span></label>
+          </div>
+        </fieldset>
+        <div class="stack">
+          <button type="button" id="hl-selection" class="button" aria-describedby="hl-selection-hint">Highlight selected words</button>
+          <p class="hint" id="hl-selection-hint">Select words in the document first.</p>
+          <button type="button" id="hl-paragraph" class="button" aria-describedby="hl-paragraph-hint">Highlight this paragraph</button>
+          <p class="hint" id="hl-paragraph-hint">Click in a paragraph first.</p>
+          <button type="button" id="hl-clear" class="button secondary" aria-describedby="hl-clear-hint">Clear highlights</button>
+          <p class="hint" id="hl-clear-hint">Clears the selected words, or the whole document if nothing is selected.</p>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="read-title">
+        <h2 id="read-title">Read aloud</h2>
+        <div class="stack">
+          <button type="button" id="read-selection" class="button">Read selected words</button>
+          <button type="button" id="read-paragraph" class="button">Read this paragraph</button>
+          <button type="button" id="read-from-here" class="button secondary">Read from here to the end</button>
+        </div>
+        <fieldset class="group spaced">
+          <legend class="sub">Reading speed</legend>
+          <div class="segmented">
+            <label><input type="radio" name="readingRate" value="0.75"><span>Slower</span></label>
+            <label><input type="radio" name="readingRate" value="1"><span>Normal</span></label>
+            <label><input type="radio" name="readingRate" value="1.3"><span>Faster</span></label>
+          </div>
+        </fieldset>
+        <div class="group">
+          <label for="voice" class="sub block-label">Voice</label>
+          <select id="voice" class="select" aria-describedby="voice-hint"></select>
+          <p class="hint" id="voice-hint">Uses voices on this computer only, so words are not sent online.</p>
+        </div>
+      </section>
+    </fieldset>
+
+    <section class="card" aria-labelledby="more-title">
+      <h2 id="more-title">More reading tools in Word</h2>
+      <ul class="tips">
+        <li><strong>Page colours and line focus:</strong> View tab → Immersive Reader.</li>
+        <li><strong>Hide distractions:</strong> View tab → Focus.</li>
+        <li><strong>Screenshot:</strong> Windows key + Shift + S on Windows, or Shift + Command + 4 on a Mac.</li>
+      </ul>
+    </section>
+
+    <section class="card" aria-labelledby="settings-title">
+      <h2 id="settings-title">My settings</h2>
+      <label class="switch-row">
+        <span class="switch-text">
+          <span class="switch-label">Remember my settings</span>
+          <span class="hint" id="remember-hint">Saved on this computer only, so you can use them on other documents.</span>
+        </span>
+        <input type="checkbox" role="switch" id="remember" class="switch" aria-describedby="remember-hint">
+      </label>
+    </section>
+  </main>
+
+  <footer class="bottom">
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+    <div id="reading-bar" class="reading-bar" hidden>
+      <span class="reading-label" aria-hidden="true">🔊 Reading…</span>
+      <button type="button" id="read-pause" class="button secondary">Pause</button>
+      <button type="button" id="read-stop" class="button secondary">Stop</button>
+    </div>
+    <button type="button" id="reset" class="button reset" aria-describedby="reset-hint" disabled>
+      <span aria-hidden="true" class="reset-icon">↺</span> Reset document
+    </button>
+    <p id="reset-hint" class="reset-note">Puts the size, spacing and font back. Highlights stay.</p>
+    <p class="copyright">© Mr Taylor</p>
+  </footer>
+
+  <script src="taskpane.js"></script>
+</body>
+</html>

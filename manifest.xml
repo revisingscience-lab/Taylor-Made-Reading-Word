@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Taylor-Made Reading for Word – add-in manifest.
+
+  BEFORE USING: replace every  https://YOUR-SITE.example  below with the web
+  address where you host this folder (for example
+  https://yourname.github.io/taylor-made-reading-word). See README.md.
+-->
+<OfficeApp xmlns="http://schemas.microsoft.com/office/appforoffice/1.1"
+           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+           xmlns:bt="http://schemas.microsoft.com/office/officeappbasictypes/1.0"
+           xmlns:ov="http://schemas.microsoft.com/office/taskpaneappversionoverrides"
+           xsi:type="TaskPaneApp">
+  <Id>32189483-3f2c-48b2-b6e2-a74202eb850e</Id>
+  <Version>1.0.0.0</Version>
+  <ProviderName>Mr Taylor</ProviderName>
+  <DefaultLocale>en-GB</DefaultLocale>
+  <DisplayName DefaultValue="Taylor-Made Reading"/>
+  <Description DefaultValue="Make Word documents easier to read: text size, spacing, fonts, highlighting and read aloud."/>
+  <IconUrl DefaultValue="https://YOUR-SITE.example/icon-32.png"/>
+  <HighResolutionIconUrl DefaultValue="https://YOUR-SITE.example/icon-64.png"/>
+  <SupportUrl DefaultValue="https://YOUR-SITE.example/support.html"/>
+  <Hosts>
+    <Host Name="Document"/>
+  </Hosts>
+  <Requirements>
+    <Sets DefaultMinVersion="1.1">
+      <Set Name="WordApi" MinVersion="1.3"/>
+    </Sets>
+  </Requirements>
+  <DefaultSettings>
+    <SourceLocation DefaultValue="https://YOUR-SITE.example/taskpane.html"/>
+  </DefaultSettings>
+  <Permissions>ReadWriteDocument</Permissions>
+  <VersionOverrides xmlns="http://schemas.microsoft.com/office/taskpaneappversionoverrides" xsi:type="VersionOverridesV1_0">
+    <Hosts>
+      <Host xsi:type="Document">
+        <DesktopFormFactor>
+          <GetStarted>
+            <Title resid="GetStarted.Title"/>
+            <Description resid="GetStarted.Description"/>
+            <LearnMoreUrl resid="Support.Url"/>
+          </GetStarted>
+          <FunctionFile resid="Commands.Url"/>
+          <ExtensionPoint xsi:type="PrimaryCommandSurface">
+            <OfficeTab id="TabHome">
+              <Group id="TMR.Group">
+                <Label resid="Group.Label"/>
+                <Icon>
+                  <bt:Image size="16" resid="Icon.16"/>
+                  <bt:Image size="32" resid="Icon.32"/>
+                  <bt:Image size="80" resid="Icon.80"/>
+                </Icon>
+                <Control xsi:type="Button" id="TMR.OpenPane">
+                  <Label resid="Button.Label"/>
+                  <Supertip>
+                    <Title resid="Button.Label"/>
+                    <Description resid="Button.Tooltip"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Icon.16"/>
+                    <bt:Image size="32" resid="Icon.32"/>
+                    <bt:Image size="80" resid="Icon.80"/>
+                  </Icon>
+                  <Action xsi:type="ShowTaskpane">
+                    <TaskpaneId>TaylorMadeReadingPane</TaskpaneId>
+                    <SourceLocation resid="Taskpane.Url"/>
+                  </Action>
+                </Control>
+              </Group>
+            </OfficeTab>
+          </ExtensionPoint>
+        </DesktopFormFactor>
+      </Host>
+    </Hosts>
+    <Resources>
+      <bt:Images>
+        <bt:Image id="Icon.16" DefaultValue="https://YOUR-SITE.example/icon-16.png"/>
+        <bt:Image id="Icon.32" DefaultValue="https://YOUR-SITE.example/icon-32.png"/>
+        <bt:Image id="Icon.80" DefaultValue="https://YOUR-SITE.example/icon-80.png"/>
+      </bt:Images>
+      <bt:Urls>
+        <bt:Url id="Commands.Url" DefaultValue="https://YOUR-SITE.example/commands.html"/>
+        <bt:Url id="Taskpane.Url" DefaultValue="https://YOUR-SITE.example/taskpane.html"/>
+        <bt:Url id="Support.Url" DefaultValue="https://YOUR-SITE.example/support.html"/>
+      </bt:Urls>
+      <bt:ShortStrings>
+        <bt:String id="GetStarted.Title" DefaultValue="Taylor-Made Reading is ready"/>
+        <bt:String id="Group.Label" DefaultValue="Reading"/>
+        <bt:String id="Button.Label" DefaultValue="Taylor-Made Reading"/>
+      </bt:ShortStrings>
+      <bt:LongStrings>
+        <bt:String id="GetStarted.Description" DefaultValue="Go to the Home tab and choose Taylor-Made Reading to open the reading tools."/>
+        <bt:String id="Button.Tooltip" DefaultValue="Open reading tools: text size, spacing, fonts, highlighting and read aloud."/>
+      </bt:LongStrings>
+    </Resources>
+  </VersionOverrides>
+</OfficeApp>
